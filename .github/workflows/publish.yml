@@ -49,7 +49,6 @@ jobs:
         with:
           name: package
           path: package
-      - run: npm publish ./package/*.tgz --provenance --access public
+      - run: npm stage publish ./package/*.tgz --provenance --access public
         env:
           RELEASE_MODE: "true"
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

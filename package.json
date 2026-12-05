@@ -1,6 +1,6 @@
 {
 	"name": "@cleave-protocol/n8n-nodes-cleave",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "n8n community node for Cleave Protocol: quotes for swaps that can be split across several DEX pools, cross-chain quotes and status, token search, prices and supported chains on Ethereum, Arbitrum, Base, BNB Chain, Polygon and Optimism. The quoted output includes swap and route fees; the wallet pays network gas separately.",
 	"license": "MIT",
 	"homepage": "https://github.com/cleave-protocol/n8n-nodes-cleave#readme",
