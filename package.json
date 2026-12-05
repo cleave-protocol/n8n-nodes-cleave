@@ -1,0 +1,70 @@
+{
+	"name": "@cleave-protocol/n8n-nodes-cleave",
+	"version": "0.1.0",
+	"description": "n8n community node for Cleave Protocol: quotes for swaps that can be split across several DEX pools, cross-chain quotes and status, token search, prices and supported chains on Ethereum, Arbitrum, Base, BNB Chain, Polygon and Optimism. The quoted output includes swap and route fees; the wallet pays network gas separately.",
+	"license": "MIT",
+	"homepage": "https://github.com/cleave-protocol/n8n-nodes-cleave#readme",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"cleave",
+		"swap",
+		"cross-chain",
+		"dex",
+		"ethereum",
+		"arbitrum",
+		"base",
+		"bnb",
+		"polygon",
+		"optimism"
+	],
+	"author": {
+		"name": "Cleave Protocol",
+		"email": "info@cleave.fi",
+		"url": "https://cleave.fi"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/cleave-protocol/n8n-nodes-cleave.git"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist",
+		"!dist/tsconfig.tsbuildinfo"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/CleaveProtocolPartnerApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/CleaveProtocol/CleaveProtocol.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "^1.4.3",
+		"eslint": "9.32.0",
+		"prettier": "3.6.2",
+		"release-it": "^21.1.0",
+		"typescript": "5.9.2"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	},
+	"bugs": {
+		"url": "https://github.com/cleave-protocol/n8n-nodes-cleave/issues"
+	},
+	"publishConfig": {
+		"access": "public",
+		"provenance": true
+	}
+}

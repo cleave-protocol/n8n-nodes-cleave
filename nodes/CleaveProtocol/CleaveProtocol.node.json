@@ -1,0 +1,18 @@
+{
+	"node": "@cleave-protocol/n8n-nodes-cleave.cleaveProtocol",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Finance & Accounting"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://github.com/cleave-protocol/n8n-nodes-cleave?tab=readme-ov-file#credentials"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/cleave-protocol/n8n-nodes-cleave?tab=readme-ov-file"
+			}
+		]
+	}
+}

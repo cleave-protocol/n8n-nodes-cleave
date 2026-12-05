@@ -1,0 +1,143 @@
+{
+	"name": "Cleave Protocol quotes",
+	"nodes": [
+		{
+			"parameters": {},
+			"id": "00000000-0000-4000-8000-000000000000",
+			"name": "When clicking Execute workflow",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [0, 0]
+		},
+		{
+			"parameters": {
+				"operation": "getSupportedChains"
+			},
+			"id": "00000000-0000-4000-8000-000000000001",
+			"name": "Get Supported Chains",
+			"type": "@cleave-protocol/n8n-nodes-cleave.cleaveProtocol",
+			"typeVersion": 1,
+			"position": [220, 0],
+			"executeOnce": true
+		},
+		{
+			"parameters": {
+				"operation": "searchTokens",
+				"chainId": 8453,
+				"query": "usdc",
+				"limit": 5
+			},
+			"id": "00000000-0000-4000-8000-000000000002",
+			"name": "Search Tokens",
+			"type": "@cleave-protocol/n8n-nodes-cleave.cleaveProtocol",
+			"typeVersion": 1,
+			"position": [440, 0],
+			"executeOnce": true
+		},
+		{
+			"parameters": {
+				"operation": "getPrices",
+				"chainId": 8453,
+				"addresses": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913,0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE"
+			},
+			"id": "00000000-0000-4000-8000-000000000003",
+			"name": "Get Prices",
+			"type": "@cleave-protocol/n8n-nodes-cleave.cleaveProtocol",
+			"typeVersion": 1,
+			"position": [660, 0],
+			"executeOnce": true
+		},
+		{
+			"parameters": {
+				"operation": "getQuote",
+				"chainId": 8453,
+				"sellAddress": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+				"buyAddress": "0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
+				"amountIn": "100000000"
+			},
+			"id": "00000000-0000-4000-8000-000000000004",
+			"name": "Get Quote",
+			"type": "@cleave-protocol/n8n-nodes-cleave.cleaveProtocol",
+			"typeVersion": 1,
+			"position": [880, 0],
+			"executeOnce": true
+		},
+		{
+			"parameters": {
+				"operation": "getCrossChainQuote",
+				"chainId": 8453,
+				"toChainId": 42161,
+				"sellAddress": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+				"buyAddress": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+				"amountIn": "100000000"
+			},
+			"id": "00000000-0000-4000-8000-000000000005",
+			"name": "Get Cross-Chain Quote",
+			"type": "@cleave-protocol/n8n-nodes-cleave.cleaveProtocol",
+			"typeVersion": 1,
+			"position": [1100, 0],
+			"executeOnce": true
+		}
+	],
+	"connections": {
+		"When clicking Execute workflow": {
+			"main": [
+				[
+					{
+						"node": "Get Supported Chains",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Get Supported Chains": {
+			"main": [
+				[
+					{
+						"node": "Search Tokens",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Search Tokens": {
+			"main": [
+				[
+					{
+						"node": "Get Prices",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Get Prices": {
+			"main": [
+				[
+					{
+						"node": "Get Quote",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Get Quote": {
+			"main": [
+				[
+					{
+						"node": "Get Cross-Chain Quote",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"settings": {
+		"executionOrder": "v1"
+	},
+	"pinData": {}
+}
