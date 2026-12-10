@@ -254,13 +254,22 @@ const properties: INodeProperties[] = [
 		displayOptions: { show: { operation: ['searchTokens'] } },
 	},
 	{
-		displayName: 'Include Unlisted Tokens',
-		name: 'unlisted',
-		type: 'boolean',
-		default: false,
-		description:
-			'Whether to also return tokens that are not on Cleave’s token list. They are unverified: check each one before use.',
+		displayName: 'Options',
+		name: 'options',
+		type: 'collection',
+		placeholder: 'Add Option',
+		default: {},
 		displayOptions: { show: { operation: ['searchTokens'], authentication: ['none'] } },
+		options: [
+			{
+				displayName: 'Include Unlisted Tokens',
+				name: 'unlisted',
+				type: 'boolean',
+				default: false,
+				description:
+					'Whether to also return tokens that are not on Cleave’s token list. They are unverified: check each one before use.',
+			},
+		],
 	},
 	{
 		displayName: 'Token Addresses',
@@ -521,9 +530,9 @@ export class CleaveProtocol implements INodeType {
 						limit: this.getNodeParameter('limit', itemIndex, 50) as number,
 					};
 					const authentication = this.getNodeParameter('authentication', itemIndex) as string;
+					const searchOptions = this.getNodeParameter('options', itemIndex, {}) as IDataObject;
 					const unlisted =
-						authentication === 'none' &&
-						(this.getNodeParameter('unlisted', itemIndex, false) as boolean);
+						authentication === 'none' && ((searchOptions.unlisted as boolean | undefined) ?? false);
 					if (unlisted) qs.unlisted = 1;
 					const body = await request(itemIndex, '/tokens/search', qs);
 					const listed = ((body.tokens as IDataObject[] | undefined) ?? []).map((token) => ({
